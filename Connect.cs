@@ -8,27 +8,15 @@ using System.Threading.Tasks;
 
 namespace ApplicationWpf
 {
-    internal class Connect
+    public static class Connect
     {
-        public MySqlConnection _connection;
+        private const string ConnString = "Server=localhost;Database=application;Uid=root;password=;Sslmode=None";
 
-        private string _host;
-        private string _db;
-        private string _user;
-        private string _password;
-
-        private string _connectionString;
-        public Connect()
+        public static MySqlConnection GetConnection()
         {
-            _host = "localhost";
-            _db = "application";
-            _user = "root";
-            _password = "";
-
-            _connectionString = $"SERVER={_host};DATABASE={_db};UID={_user};PASSWORD={_password};SslMode=None";
-
-            _connection = new MySqlConnection(_connectionString);
+            MySqlConnection conn = new MySqlConnection(ConnString);
+            conn.Open();
+            return conn;
         }
-
     }
 }
