@@ -23,6 +23,7 @@ namespace ApplicationWpf
         public MainWindow()
         {
             InitializeComponent();
+            StartWindow.Navigate(new LoginPage(this));
         }
     }
 }
